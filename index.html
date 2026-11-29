@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Chat</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
+header{background:#17243a;padding:20px;text-align:center}
+header h2{margin:0;color:#55c9ff}
+.container{max-width:600px;margin:auto;padding:15px}
+.profile{background:#1b2b42;padding:16px;border-radius:15px;margin-bottom:15px}
+.profile input,.message-input{
+width:100%;padding:13px;border:0;border-radius:10px;
+background:#293b55;color:white;margin-top:8px
+}
+.chat{height:55vh;min-height:300px;overflow-y:auto;background:#17243a;
+padding:15px;border-radius:15px}
+.msg{background:#29425e;padding:12px;border-radius:12px;
+margin:10px 0;max-width:85%;overflow-wrap:anywhere}
+.msg.me{background:#087eae;margin-right:auto}
+.time{font-size:10px;color:#b8c8da;display:block;margin-top:6px}
+.send{display:flex;gap:8px;margin-top:12px}
+button{border:0;border-radius:10px;padding:13px;background:#08a9db;
+color:white;font-weight:bold;cursor:pointer}
+.send button{min-width:75px}
+small{color:#b9c9dc}
+</style>
+</head>
+<body>
+<header>
+<h2>💬 Smart Chat</h2>
+<small>پیام‌رسان شخصی تو</small>
+</header>
+<div class="container">
+<div class="profile">
+<b>👤 پروفایل من</b>
+<input id="username" placeholder="نام خود را بنویس">
+<button onclick="saveName()" style="margin-top:10px">ذخیره نام</button>
+</div>
+<h3>گفت‌وگوی من</h3>
+<div class="chat" id="chat">
+<div class="msg">سلام! به Smart Chat خوش آمدی 👋</div>
+</div>
+<div class="send">
+<input class="message-input" id="message" placeholder="پیام خود را بنویس...">
+<button onclick="sendMessage()">ارسال</button>
+</div>
+</div>
+<script>
+let name=localStorage.getItem("smartName")||"کاربر";
+document.getElementById("username").value=name;
+function saveName(){
+name=document.getElementById("username").value.trim()||"کاربر";
+localStorage.setItem("smartName",name);
+alert("نام ذخیره شد");
+}
+function sendMessage(){
+let input=document.getElementById("message");
+let value=input.value.trim();
+if(!value)return;
+let div=document.createElement("div");
+div.className="msg me";
+div.textContent=name+": "+value;
+let time=document.createElement("span");
+time.className="time";
+time.textContent=new Date().toLocaleTimeString("fa-IR");
+div.appendChild(time);
+document.getElementById("chat").appendChild(div);
+document.getElementById("chat").scrollTop=999999;
+input.value="";
+}
+document.getElementById("message").addEventListener("keydown",e=>{
+if(e.key==="Enter")sendMessage();
+});
+</script>
+</body>
+</html>
